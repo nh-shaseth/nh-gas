@@ -17,7 +17,12 @@ Updated file structure; adding necessary documentation and other files to get se
 Prior to GitHub migration, changes for `main.gs` and `howToUse.html` were versioned separately. Entries below reflect the original commit notes and file-specific version numbers.
 
 ### `main.gs`
-* **v0.1.0** - Got the script to work (most of the time)! Let's go!! 
+* **v1.63.2** - Removed "@DEPRECATED" notes from header docstring and put them into page content within "howToUse.html"
+* **v1.63.1** - Added instances of "displayUserCancelledScript()" method in place of where it was manually written in the script. Slightly tweaked a log on setup().
+* **v1.63.0** - Added "displayUserCancelledScript()" method.
+* **v1.62.1** - Renamed "showToast()" method to "displayToast()" to be more consistent with other file methods
+* **v1.62.0 [Started Changelogs]** -  Added "showToast()" method. (Older versions - No changelogs for older versions; started changelogs at v1.63.6 (oops !))
+* **v0.1.0** - Got the script to work (most of the time)! Let's go!!
 
 ### `howToUse.html`
 * **v0.16.12** - Adjust page header to have more of an even gap between the line below the title text and the paragraph text below. Also, made gradient effect slightly more noticeable.
@@ -92,7 +97,7 @@ Added a basic back button on the one example page and added another helper metho
 * **v0.11.9** - Changed fancy arrow gap from 2px to 4px to make it a bit more evenly spaced.
 * **v0.11.8** - NARROWLY avoided losing the entire file with some weird cache corruption glitch or something or other because of naming the file the same as an older file that you then deleted.... (nice going !!)
 * **v0.11.7** - Reversed the direction the "fancy arrows" come in from (they were coming in from the left); improve arrow transition effect so that they actually come in in the correct order.
-* **v0.11.6** [Started Changelogs] - Added "fancy arrows" to list element hover in v0.11.0, making them fancier and fancier ; - ) (started changelogs here)
+* **v0.11.6 [Started Changelogs]** - Added "fancy arrows" to list element hover in v0.11.0, making them fancier and fancier ; - ) (started changelogs here)
 * **v0.11.0** -  Added "fancy arrows" to main menu list element hover.
 * **v0.10.0** - Added CSS hover effects to menu list elements.
 * **v0.9.0** - Added and formatted copyright and author element at bottom of help sidebar
