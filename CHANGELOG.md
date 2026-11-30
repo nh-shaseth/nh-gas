@@ -13,7 +13,8 @@ Updated file structure; adding necessary documentation and other files to get se
 
 ## Legacy Versions (Pre-GitHub Integration)
 
-> [!NOTE] Changes were tracked separately for each file up until I put them on GitHub.
+> [!NOTE]
+Prior to GitHub migration, changes for `main.gs` and `howToUse.html` were versioned separately. Entries below reflect the original commit notes and file-specific version numbers.
 
 ### main.gs
 * **v0.1.0** - Got the script to work (most of the time)! Let's go!! 
