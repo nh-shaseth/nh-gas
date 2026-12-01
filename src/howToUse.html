@@ -1,23 +1,27 @@
 <!DOCTYPE html>
-<!-- Name: How to use -->
-<!-- Description: HTML Document to display inside of sidebar iFrame when the "How to use" button is clicked by user. This document is to serve as a type of documentation for users of the NH New Students Sheets to make it easier to use the Sheets Script. -->
-<!-- Author: shaseth -->
-<!-- Version: v0.15.17 -->
+<!-- HTML Document to display inside of sidebar iFrame when the "How to use" button is clicked by user. This document is to serve as a type of documentation for users of the NH New Students Sheets to make it easier to use the Sheets Script. -->
 
-<!-- @todo: 1.) Fix the left arrow of the two on main menu list item element hover effect.... what is going on??? -->
+<!-- @todo: 1.) Fix the left arrow of the two on main menu list item element hover effect.... what is going on??? 
+            2.) fix header and make it reflect actual title
+            3.) Add arrow to let user know they need to scroll down if content is going off of page (or maybe check if back button is below bottom of page content??)
+            4.) Fix up color palette to be less harsh??
+            5.) add more space above static header??
+            6.) Add very slight tint where mouse is hovering over button for cool effect!!
+            7.) Make entire main menu smaller to be more appropriate for screen sizes on average (look at it on your Neo!!)
+-->
 <html>
 <head>
   <base target="_top">
   <style>
     :root {
-      --nh-blue: #1e90ff;           // "dodgerblue"
-      --nh-yellow: #daa520;         // "goldenrod"
-      --accent: #e9ecf7;            // custom color - chose a nice-looking blue to match the sidebar background
-      // --accent-gray: #eeeeee;    // custom color - old accent color "EEEEEEEE"
-      --hover-text: #00008b;        // "darkblue"
-      --hover-accent: #d3d3d3;      // "lightgray"
-      --active-accent: #c3c3c3;     // custom color - based on lightgray
-      --copyright-text: #55555555;  // custom color - hehehe funny color :- )
+      --nh-blue: #1e90ff;             /* "dodgerblue" */
+      --nh-yellow: #daa520;           /* "goldenrod" */
+      --accent: #e9ecf7;              /* custom color - chose a nice-looking blue to match the sidebar background */
+      --hover-text: #00008b;          /* "darkblue" */
+      --hover-accent: #d3d3d3;        /* "lightgray" */
+      --active-accent: #c3c3c3;       /* custom color - based on lightgray */
+      --copyright-text: #55555555;    /* custom color */
+      --google-sidebar-gray: #f0f4f8; /* custom color - grabbed sidebar color with dropper */
     }
     body {
       font-family: verdana, sans-serif;
@@ -115,23 +119,59 @@
     .fancy-arrows::before {
       transition-delay: 0.1s;
     }
+    .page-header {
+      display: none;
+    }
+    .page-header.active {
+      display: flex;
+    }
+    .page-header h3 {
+      display: flex;
+      position: fixed;
+      width: 100%;
+      z-index: 10;
+      top: 0;
+      margin: 0;
+      text-align: left;
+      color: var(--nh-blue);
+      font-size: 32px;
+      border-bottom: 0.5px solid var(--nh-blue);
+      padding-bottom: 8px;
+      background-color: var(--google-sidebar-gray);
+      animation: slideInRight 0.3s ease-out forwards;
+    }
+    .gradient {
+      position: fixed;
+      display: block;
+      z-index: 1;
+      top: 44px;
+      width: 100%;
+      padding-top: 20px; /* Change this value here in order to affect the intensity of the gradient (vertically) */
+      background-color: var(--google-sidebar-gray);
+      mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+    }
+    .page-content {
+      margin-top: 48px;
+    }
     .page {
       display: none;
     }
-    .page h3 {
+    /* .page h3 {
       margin: 0px;
       font-size: 32px;
       text-align: left;
       color: var(--nh-blue);
       border-bottom: 1px solid var(--nh-blue);
       padding-bottom: 8px;
-    }
+    } */
     .page p {
-      margin: 12px 0px 12px 0px;
+      margin: 0px 0px 24px 0px;
       line-height: 28px;
     }
     .page.active {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
       animation: slideInRight 0.3s ease-out forwards;
     }
     .back-button {
@@ -139,21 +179,37 @@
     }
     .back-button.active {
       display: block;
-      margin-top: 16px;
       margin-bottom: 24px;
       animation: slideInRight 0.3s ease-out forwards;
     }
     .back-button button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 50%;
       cursor: pointer;
       font-family: verdana, sans-serif;
       font-size: 18px;
       color: var(--nh-blue);
       border: none;
       background-color: var(--accent);
-      border-color: black;
       border-radius: 8px;
-      padding: 14px 32px;
+      padding: 14px;
       transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .back-button button .fancy-arrows {
+      transform: scaleX(-1); // this was really clever !!
+    }
+    .back-button button:hover .fancy-arrows::after {
+      transition-delay: 0.1s;
+    }
+    .back-button button:hover .fancy-arrows::before {
+      transition-delay: 0s;
+    }
+    .back-button button:hover .fancy-arrows::before,
+    .back-button button:hover .fancy-arrows::after {
+      opacity: 1;
+      transform: translateX(0);
     }
     .back-button button:hover {
       background-color: var(--hover-accent);
@@ -216,53 +272,68 @@
       <p>Device Assigning Sheets Script</p>
     </div>
 
-    <ul class="sidebar-menu">
-      <li onclick="showPage('page1')">Introduction<span class="fancy-arrows" aria-hidden="true"></span></li>
-      <li onclick="showPage('page2')">Run Script<span class="fancy-arrows" aria-hidden="true"></span></li>
-      <li onclick="showPage('page3')">Setup Guide<span class="fancy-arrows" aria-hidden="true"></span></li>
-      <li onclick="showPage('page4')">Test Sheet<span class="fancy-arrows" aria-hidden="true"></span></li>
-      <li onclick="showPage('page5')">Archive Sheet<span class="fancy-arrows" aria-hidden="true"></span></li>
+    <ul id="sidebar" class="sidebar-menu">
+      <li onclick="showPage('page1', 'Introduction')" class="menu-item">Introduction<span class="fancy-arrows" aria-hidden="true"></span></li>
+      <li onclick="showPage('page2', 'Run Script')" class="menu-item">Run Script<span class="fancy-arrows" aria-hidden="true"></span></li>
+      <li onclick="showPage('page3', 'Setup Guide')" class="menu-item">Setup Guide<span class="fancy-arrows" aria-hidden="true"></span></li>
+      <li onclick="showPage('page4', 'Test Sheet')" class="menu-item">Test Sheet<span class="fancy-arrows" aria-hidden="true"></span></li>
+      <li onclick="showPage('page5', 'Archive Sheet')" class="menu-item">Archive Sheet<span class="fancy-arrows" aria-hidden="true"></span></li>
     </ul>
   </div>
 
+  <div id="header" class="page-header">
+    <h3 id="header-text">Guide</h3>
+    <span class="gradient"></span>
+  </div>
   <div class="page-content">
     <div id="page1" class="page">
-      <h3>Introduction</h3>
-      <p>~~~THIS INFORMATION IS NOT YET UP TO DATE~~~ Welcome to the NH New Students Assigning Sheets Script! (made by shaseth) In order to use this script, you must open Gmail, the desired Google Sheet, and this Apps Script alongside it. Next, assign the specified input label name (inputLabelName) to the emails that should be scanned (e.g. I assign the label "Input" in Gmail to the email with subject line: "New Students & Student Leavers").</p>
-      
-      <p>IMPORTANT: After the desired number of emails is assigned to the input label and the desired Configuration Options are saved, ensure that the "function to run" at the top is set to "main". Finally, run the script at the top of the page. If the script is run correctly, the Execution Log should appear at the bottom of the screen. Log messages may be output during the runtime of this script. This script may take some time to complete. This script is completed once the Execution Log sends the notice "Execution completed".</p>
+      <!-- <h3>Introduction</h3> -->
+      <p>Information about the script. Here is the information about the script!</p>
     </div>
     <div id="page2" class="page">
-      <h3>Run Script</h3>
+      <!-- <h3>Run Script</h3> -->
       <p>Information about running the script. Here is the information about running the script!</p>
     </div>
     <div id="page3" class="page">
-      <h3>Setup Guide</h3>
+      <!-- <h3>Setup Guide</h3> -->
       <p>Information about the setup button. Here is the information about the setup button!</p>
+
+      <p>Welcome to the NH New Students Assigning Sheets Script! (made by shaseth) In order to use this script, you must open Gmail, the desired Google Sheet, and this Apps Script alongside it. Next, assign the specified input label name (inputLabelName) to the emails that should be scanned (e.g. I assign the label "Input" in Gmail to the email with subject line: "New Students & Student Leavers").</p>
+      
+      <p>IMPORTANT: After the desired number of emails is assigned to the input label and the desired Configuration Options are saved, ensure that the "function to run" at the top is set to "main". Finally, run the script at the top of the page. If the script is run correctly, the Execution Log should appear at the bottom of the screen. Log messages may be output during the runtime of this script. This script may take some time to complete. This script is completed once the Execution Log sends the notice "Execution completed".</p>
     </div>
     <div id="page4" class="page">
-      <h3>Test Sheet</h3>
+      <!-- <h3>Test Sheet</h3> -->
       <p>Information about the test sheet. Here is the information about the test sheet!</p>
     </div>
     <div id="page5" class="page">
-      <h3>Archive Sheet</h3>
+      <!-- <h3>Archive Sheet</h3> -->
       <p>Information about the archive sheet. Here is the information about the archive sheet!</p>
     </div>
-    <div id="back" class="back-button">
-      <button onclick="goBack()">Back</button>
-    </div>
   </div>
+
+  <div id="back" class="back-button">
+      <button onclick="goBack()">Back<span class="fancy-arrows" aria-hidden="true"></span></button>
+    </div>
 
   <div id="copyright" class="author-copyright">
     <p>&copy; 2026 shaseth</p>
   </div>
 
+  <!-- Helper methods -->
   <script>
-    function showPage(pageId) {
+    function showPage(pageId, pageTitle) {
       const pages = document.querySelectorAll('.page');
       const menu = document.getElementById('main-menu');
       const back = document.getElementById('back');
       const copyright = document.getElementById('copyright');
+
+      // Set header to the same text as the clicked menu list item
+      const header = document.getElementById('header');
+      const headerText = document.getElementById('header-text');
+      header.textContent = pageTitle;
+
+      header.classList.add('active');
 
       copyright.classList.add('hidden');
       copyright.classList.remove('active');
@@ -281,6 +352,9 @@
       const menu = document.getElementById('main-menu');
       const back = document.getElementById('back');
       const copyright = document.getElementById('copyright');
+      const header = document.getElementById('header');
+
+      header.classList.remove('active');
 
       copyright.classList.add('active');
       copyright.classList.remove('hidden');
@@ -292,6 +366,24 @@
       menu.classList.remove('hidden');
     }
   </script>
+
+  <!-- @todo Script for asynchronously detecting sidebar elements off screen -->
+  <!-- <script>
+    const last = document.querySelector('#sidebar li:last-child');
+    const observer = new IntersectionObserver((elements) => {
+      elements.forEach((element) => {
+        if (element.isIntersecting) {
+          // @todo put an arrow on the screen or something
+        } else {
+          // @todo or not??
+        }
+      });
+    });
+
+    if (last) {
+      observer.observe(sidebar);
+    }
+    </script> -->
 
 </body>
 </html>

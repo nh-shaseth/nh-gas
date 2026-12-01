@@ -1,6 +1,7 @@
 /**
  * @name           New & Leaving Student Automation Script
  * @description    Created for automating the workflow of moving data from "New Students" and "Student Leavers" emails to a Google Sheet
+ * @description    GitHub Repo: https://github.com/nh-shaseth/nh-gas
  *                               
  * @description     Notes: 
  *                    - There may be any number of emails assigned to the input label before the script is run.
@@ -17,7 +18,7 @@
  *                    - This script's functionality is based very specifically on the formatting of Jess' update emails, so if that format changes, this script is most definitely going to break.
  *                    
  * @author         shaseth
- * @version        v1.63.2
+ * @version        v1.1.0
  */
 
 //***** Configuration Options *****//
@@ -238,8 +239,6 @@ function runScript() {
 
   const labelName = globals.getProperty('inputLabelName');
   const processedLabelName = globals.getProperty('outputLabelName');
-
-  return;
   
   const spreadsheet = SpreadsheetApp.openById(sheetID);
   const sheet = spreadsheet.getSheetByName(sheetName);
