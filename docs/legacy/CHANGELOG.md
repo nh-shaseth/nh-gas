@@ -1,13 +1,8 @@
-# Changelog
-
-All notable changes to this project will be documented in this file.
-Before integrating to GitHub in `v1.0.0` and onward, `main.gs` and `howToUse.html` were versioned separately. They are now versioned together as a single project.
-
-
-## Legacy Versions (Pre-GitHub Integration)
+# Legacy Versions (Pre-GitHub Integration)
 
 > [!NOTE]
-Prior to GitHub migration, changes for `main.gs` and `howToUse.html` were versioned separately. Entries below reflect the original commit notes and file-specific version numbers.
+Prior to GitHub migration (`v1.0.0`), changes for `main.gs` and `howToUse.html` were versioned separately. Entries below reflect the original commit notes and file-specific version numbers. The files are now all versioned together as a single project.
+> If you are looking for current changes, please see [releases](https://github.com/nh-shaseth/nh-gas/releases).
 
 ### `main.gs`
 * **v1.63.2** - Removed "@DEPRECATED" notes from header docstring and put them into page content within "howToUse.html"
