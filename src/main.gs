@@ -239,8 +239,6 @@ function runScript() {
 
   const labelName = globals.getProperty('inputLabelName');
   const processedLabelName = globals.getProperty('outputLabelName');
-
-  return;
   
   const spreadsheet = SpreadsheetApp.openById(sheetID);
   const sheet = spreadsheet.getSheetByName(sheetName);
