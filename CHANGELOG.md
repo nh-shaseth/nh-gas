@@ -5,12 +5,13 @@ Before integrating to GitHub in `v1.0.0` and onward, `main.gs` and `howToUse.htm
 
 ## v1.1.0 (11-30-2026)
 ### Added
-* Updated file structure
-* Added necessary documentation and other files to get set up on GitHub.
+* Update file structure.
+* Add necessary documentation and other files to get set up on GitHub.
+* Add `appsscript.json` to retain full file structure.
 
 ## v1.0.0 (11-30-2026)
 ### Added
--  Initial commit of files; Migrated code to GitHub to manually control releases and file changes.
+-  Initial commit of files; Migrate code to GitHub to manually control releases and file changes.
 
 ## Legacy Versions (Pre-GitHub Integration)
 
