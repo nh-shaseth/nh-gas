@@ -18,7 +18,7 @@
  *                    - This script's functionality is based very specifically on the formatting of Jess' update emails, so if that format changes, this script is most definitely going to break.
  *                    
  * @author         shaseth
- * @version        v1.1.0
+ * @version        v1.1.3
  */
 
 //***** Configuration Options *****//
