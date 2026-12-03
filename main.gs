@@ -21,6 +21,8 @@
  * @version        v1.1.3
  */
 
+
+
 //***** Configuration Options *****//
 
 const globals = PropertiesService.getScriptProperties();
