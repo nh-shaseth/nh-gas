@@ -1,17 +1,17 @@
 /**
- * @name        Test New & Leaving Student Automation Script
- * @description File for testing `main.gs` methods
+ * @name            Test New & Leaving Student Automation Script
+ * @description     File for testing `main.gs` methods
  */
 
 /**
  * Helper method for testing whether the given 'actual' value matches the 'expected' value, otherwise logs an error.
  * 
- * @param {mixed}   actual    The value to check
- * @param {mixed}   expected  The expected value to be returned from actual
- * @return {boolean}
+ * @param   {mixed}   actual    The value to check
+ * @param   {mixed}   expected  The expected value to be returned from actual
+ * @return  {boolean}
  */
 function assertEqual(actual, expected) {
-    if (actual != expected) {
+    if (actual !== expected) {
         Logger.log(`Expected ${expected}, got ${actual}`);
         throw new Error(`Expected ${expected}, got ${actual}`);
         return false;
