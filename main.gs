@@ -46,7 +46,7 @@ function setDefaultConfigSettings() {
  * Set configuration settings depending on user preferences
  * (this is the method run when you press the "Setup" button)
  * 
- * @return {Boolean}  Only false if user wants to cancel early
+ * @return {boolean}  Only false if user wants to cancel early
  */
 function getUserConfigSettings() {
   if (!canGetUi()) {
@@ -403,9 +403,9 @@ function parseSection(sheet, sectionText, action) {
 /**
  * Strips the given String of all bullet points (*), non-breaking spaces, asterisks, tabs, and extra whitespace.
  * 
- * @param  {String} str  The given String to be "cleaned"
+ * @param  {string} str  The given String to be "cleaned"
  * 
- * @return {String} str  The "cleaned" String value
+ * @return {string} str  The "cleaned" String value
  */
 function cleanString(str) {
   if (!str) return "";
@@ -487,9 +487,9 @@ function upsertStudentRow(sheet, student) {
  * Converts long date strings (e.g., "Tuesday, September 23rd", "Sept 30th 2026")
  * into short M/D/YY format (e.g., "9/23/26").
  * 
- * @param  {String} dateStr     Date given in String format to be formatted to the correct syntax
+ * @param  {string} dateStr     Date given in String format to be formatted to the correct syntax
  * 
- * @return {String} parsedDate  The formatted Date String
+ * @return {string} parsedDate  The formatted Date String
  */
 function formatDate(dateStr) {
   if (!dateStr) return "";
@@ -547,9 +547,9 @@ function deleteStudentRow(sheet, firstName, lastName) {
  * 
  * (e.g. "On Sep 29, 2026 at 9:23AM Sam Haseth <shaseth@email.org> wrote:")
  * 
- * @param  {String} text  The given text to be stripped
+ * @param  {string} text  The given text to be stripped
  * 
- * @return {String} text  The stripped text
+ * @return {string} text  The stripped text
  */
 function stripEmailThreads(text) {
   if (!text) return "";
