@@ -14,9 +14,9 @@
  */
 function assertEqual(actual, expected) {
     if (actual !== expected) {
-        // Logger.log(`Expected ${expected}, got ${actual}`);
-        throw new Error(`Expected ${expected}, got ${actual}`);
+        throw new Error(`Given value "${actual}" does not match expected value "${expected}".`);
     } else {
+        Logger.log(true);
         return true;
     }
 }
@@ -27,7 +27,7 @@ function assertEqual(actual, expected) {
  * @return {undefined}
  */
 function testRunScript() {
-    assertEqual(runScript(), undefined);
+  return assertEqual(runScript(), undefined);
 }
 
 /**
@@ -36,5 +36,5 @@ function testRunScript() {
  * @return {undefined}
  */
 function testSetup() {
-  assertEqual(setup(), undefined);
+  return assertEqual(setup(), undefined);
 }
