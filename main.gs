@@ -14,7 +14,7 @@
  *                  Dev Notes:
  *                    - If adding back "Coming From" logic, need to add another Column in Sheet
  *                    - Add in input to make it even more user friendly!! No apps script access needed!!
- *                    - Second "Archive" sheet to feed old data (after a set period of time)
+ *                    - Second "Archive" Sheet to feed old data (after a set period of time)
  *                    - This script's functionality is based very specifically on the formatting of Jess' update emails, so if that format changes, this script is most definitely going to break.
  *                    
  * @author         shaseth
@@ -23,18 +23,23 @@
 
 
 
-//***** Configuration Options *****//
+
 
 const globals = PropertiesService.getScriptProperties();
 
 const dev = true;
 const overrideDev = true;
 
+// Sheet "New NH Students and Device Assigning"
+const sheetId = SpreadsheetApp.getActiveSpreadsheet().getId() ?? "1IImvtHPcEeLf3RMU0EPMJ73vM8sb2jzlVZ23X_5PydA";
+const sheetName = SpreadsheetApp.getActiveSheet().getName() ?? "New";
+
 /**
- * @todo  make dev and overrideDev globals and make this the "const" list at the beginning basically but run it when running from Apps Script and not Google Sheets
+ * Global variables
  */
 function setDefaultConfigSettings() {
   globals.setProperties({
+    sheet: SpreadsheetApp.openById(sheetId).getSheetByName(sheetName),
     inputLabelName: 'Input',
     outputLabelName: 'Output',
     skipOutput: false,
@@ -108,12 +113,7 @@ function getConfigSettings() {
   Logger.log(globals.getProperties());
 }
 
-// Insert the ID of the Google Sheet you want to manipulate (in url e.g. https://docs.google.com/spreadsheets/d/{id_goes_here}/other?stuff)
-// const sheetID = "1IImvtHPcEeLf3RMU0EPMJ73vM8sb2jzlVZ23X_5PydA"; // "New NH Students and Device Assigning" ID, equivalent to "const sheetID = SpreadsheetApp.getActiveSpreadsheet().getId();"
-
-const activeSpreadsheet = SpreadsheetApp.getActiveSpreadsheet();
-const sheetID = activeSpreadsheet.getId();
-const sheetName = activeSpreadsheet.getActiveSheet(); // @todo test this!
+const sheet = globals.getProperty('sheet');
 
 // Set "true" or "false" for whether the email should be assigned the output label after the script is run
 // Note: the output label will still be created if it doesn't already exist (even if this is set to true)
@@ -216,9 +216,6 @@ function runScript() {
 
   const labelName = globals.getProperty('inputLabelName');
   const processedLabelName = globals.getProperty('outputLabelName');
-  
-  const spreadsheet = SpreadsheetApp.openById(sheetID);
-  const sheet = spreadsheet.getSheetByName(sheetName);
 
   // Search for existing label, if it doesn't already exist then create it
   let label = GmailApp.getUserLabelByName(labelName);
@@ -256,13 +253,13 @@ function runScript() {
 
       // New Students
       if (newStudentsBody) {
-        parseSection(sheet, newStudentsBody, "upsert");
+        parseSection(newStudentsBody, "upsert");
         threadProcessed = true;
       }
       
       // Student Leavers
       if (leaversBody) {
-        parseSection(sheet, leaversBody, "delete");
+        parseSection(leaversBody, "delete");
         threadProcessed = true;
       }
     });
@@ -318,15 +315,14 @@ function howToUse() {
 
 /**
  * Parses relevant information from the given text. It either inserts/upserts new information
- * or it deletes existing information, depending on the given action (e.g. parseSection(sheetID, "Student updates: ... ", "upsert");).
+ * or it deletes existing information, depending on the given action (e.g. parseSection(sheetId, "Student updates: ... ", "upsert");).
  * 
- * @param {Sheet}  sheet        The given Google Sheet
  * @param {string} sectionText  The text to be parsed
  * @param {string} action       The action to be taken on the Sheet
  * 
  * @return {undefined}
  */
-function parseSection(sheet, sectionText, action) {
+function parseSection(sectionText, action) {
   const startDateMatches    = [...sectionText.matchAll(/Start [D|d]ate:\s*(.*)/g)];
   const studentNameMatches  = [...sectionText.matchAll(/Student [N|n]ame:\s*(.*)/g)];
   const teacherGradeMatches = [...sectionText.matchAll(/Teacher\/Grade:\s*([^\/]+)\/(.*)/gi)];
@@ -362,7 +358,7 @@ function parseSection(sheet, sectionText, action) {
 
     if (firstName && lastName) {
       if (action === "upsert") {
-        upsertStudentRow(sheet, {
+        upsertStudentRow({
           startDate: formattedDate,
           firstName: firstName,
           lastName: lastName,
@@ -371,7 +367,7 @@ function parseSection(sheet, sectionText, action) {
           // comingFrom: comingFromStatus,
         });
       } else if (action === "delete") {
-        deleteStudentRow(sheet, firstName, lastName);
+        deleteStudentRow(firstName, lastName);
       }
     }
   }
@@ -393,15 +389,14 @@ function cleanString(str) {
 }
 
 /**
- * Searches the sheet for an existing entry by First Name and Last Name
+ * Searches the Sheet for an existing entry by First Name and Last Name
  * Updates only non-empty fields if found, or appends a new row if not found.
  * 
- * @param {Sheet}  sheet    The given Google Sheet
  * @param {object} student  The given student formatted as Object; (e.g. {startDate, firstName, lastName, etc..})
  * 
  * @return {undefined}
  */
-function upsertStudentRow(sheet, student) {
+function upsertStudentRow(student) {
   const data = sheet.getDataRange().getValues();
   let existingRowIndex = -1;
 
@@ -494,13 +489,12 @@ function formatDate(dateStr) {
 /**
  * Searches for a student by First and Last name and deletes their row from the Sheet.
  * 
- * @param {Sheet}   sheet      The specified Sheet to make changes to
  * @param {string}  firstName  First name of student
  * @param {string}  lastName   Last name of student
  * 
  * @return {undefined}
  */
-function deleteStudentRow(sheet, firstName, lastName) {
+function deleteStudentRow(firstName, lastName) {
   const data = sheet.getDataRange().getValues();
   
   // Search from bottom to top so row deletions don't shift unsearched indices
