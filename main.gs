@@ -104,15 +104,6 @@ function promptUserConfigSettings() {
   return true;
 }
 
-/**
- * Logs the current global variables and what they are set to
- * 
- * @return {undefined}
- */
-function getConfigSettings() {
-  Logger.log(globals.getProperties());
-}
-
 const sheet = globals.getProperty('sheet');
 
 // Set "true" or "false" for whether the email should be assigned the output label after the script is run

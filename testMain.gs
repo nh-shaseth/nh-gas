@@ -22,6 +22,15 @@ function assertEqual(actual, expected) {
 }
 
 /**
+ * Logs the current global variables and what they are set to
+ * 
+ * @return {undefined}
+ */
+function getConfigSettings() {
+  Logger.log(globals.getProperties());
+}
+
+/**
  * Test runScript() method
  * 
  * @return {mixed}
