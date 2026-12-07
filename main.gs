@@ -186,10 +186,6 @@ function checkDev() {
  * @return {undefined}
  */
 function runScript() {
-
-  console.log(sheet);
-  return;
-
   if (checkDev()) {
     return;
   }
@@ -385,6 +381,7 @@ function cleanString(str) {
  * @return {undefined}
  */
 function upsertStudentRow(student) {
+  const sheet = SpreadsheetApp.openById(sheetId).getSheets()[0];
   const data = sheet.getDataRange().getValues();
   let existingRowIndex = -1;
 
@@ -483,6 +480,7 @@ function formatDate(dateStr) {
  * @return {undefined}
  */
 function deleteStudentRow(firstName, lastName) {
+  const sheet = SpreadsheetApp.openById(sheetId).getSheets()[0];
   const data = sheet.getDataRange().getValues();
   
   // Search from bottom to top so row deletions don't shift unsearched indices
