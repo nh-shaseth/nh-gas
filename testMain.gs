@@ -24,7 +24,7 @@ function assertEqual(actual, expected) {
 /**
  * Test runScript() method
  * 
- * @return {undefined}
+ * @return {mixed}
  */
 function testRunScript() {
   return assertEqual(runScript(), undefined);
@@ -33,7 +33,7 @@ function testRunScript() {
 /**
  * Test setup() method
  * 
- * @return {undefined}
+ * @return {mixed}
  */
 function testSetup() {
   return assertEqual(setup(), undefined);
