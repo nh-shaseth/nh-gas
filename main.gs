@@ -26,16 +26,12 @@ const globals = PropertiesService.getScriptProperties();
 const dev = true;
 const overrideDev = true;
 
-// Sheet "New NH Students and Device Assigning"
-const sheetId = SpreadsheetApp.getActiveSpreadsheet().getId() ?? "1IImvtHPcEeLf3RMU0EPMJ73vM8sb2jzlVZ23X_5PydA";
-const sheetName = SpreadsheetApp.getActiveSheet().getName() ?? "New";
-
 /**
  * Global variables
  */
 function setDefaultConfigSettings() {
   globals.setProperties({
-    sheet: SpreadsheetApp.openById(sheetId).getSheetByName(sheetName),
+    sheetId: SpreadsheetApp.getActiveSpreadsheet().getId() ?? "1IImvtHPcEeLf3RMU0EPMJ73vM8sb2jzlVZ23X_5PydA", // Sheet "New NH Students and Device Assigning"
     inputLabelName: 'Input',
     outputLabelName: 'Output',
     skipOutput: false,
@@ -100,8 +96,8 @@ function promptUserConfigSettings() {
   return true;
 }
 
-// Set to the Sheet you want, accessed through "SpreadsheetApp.openById(sheetId).getSheetByName(sheetName)"
-const sheet = globals.getProperty('sheet');
+// Set to the ID of any Google Sheet you want (the part after "/d/" in the URL)
+const sheetId = globals.getProperty('sheetId');
 
 // Set "true" or "false" for whether the email should be assigned the output label after the script is run
 // Note: the output label will still be created if it doesn't already exist (even if this is set to true)
@@ -190,6 +186,10 @@ function checkDev() {
  * @return {undefined}
  */
 function runScript() {
+
+  console.log(sheet);
+  return;
+
   if (checkDev()) {
     return;
   }
