@@ -248,11 +248,11 @@ function runScript() {
       }
     });
     
-    if (skipOutput) {
+    if (skipOutput === true) {
       Logger.log(`SKIPPING OUTPUT as configured by User`)
     }
 
-    if (threadProcessed && skipOutput === false) {
+    if (threadProcessed) {
       thread.addLabel(processedLabel);
       if (label) {
         thread.removeLabel(label);
