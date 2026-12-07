@@ -97,15 +97,6 @@ function promptUserConfigSettings() {
 
   // User did not cancel or click out of any prompts during the process
   return true;
-
-  // Text input gathering/usage method:
-  // usrInput = getInput('text', 'test', 'test', buttons.OK_CANCEL);
-  // console.log(usrInput.getResponseText()); // get user text input
-  // console.log(usrInput.getSelectedButton().toString().toLowerCase() == 'ok'); // get button choice
-
-  // Button input gathering/usage method:
-  // usrInput = getInput(); // Should be defaulted button input, NOT text.
-  // console.log(usrInput.toString().toLowerCase() == 'ok');
 }
 
 /**
@@ -123,22 +114,6 @@ function getConfigSettings() {
 const activeSpreadsheet = SpreadsheetApp.getActiveSpreadsheet();
 const sheetID = activeSpreadsheet.getId();
 const sheetName = activeSpreadsheet.getActiveSheet(); // @todo test this!
-// const sheetName = "New";
-
-
-
-// Specify the exact name of the Sheet (name of the tab at the bottom of the Sheet; typically called "Sheet1" by default)
-// const sheetName = SpeadsheetApp.getActiveSpreadsheet();
-// const sheetName = "New";
-
-// Set the names of the input and output labels in Gmail
-// Emails with the input label assigned will be fed through this script when it is run
-// Emails fed through this script will be assigned the output label after it is run
-// ################################################
-// !!! DON'T PUT ANY SPACES IN THE LABEL NAMES !!! (e.g. "This is a terrible label name!" Script will probably break if you do this!)
-// ################################################
-//const inputLabelName = "Input";   // This is the label that emails will be sorted into before the script is run (e.g. "Input")
-//const outputLabelName = "Output"; // This is the label that emails will be sorted into after the script finishes (e.g. "Output")
 
 // Set "true" or "false" for whether the email should be assigned the output label after the script is run
 // Note: the output label will still be created if it doesn't already exist (even if this is set to true)
