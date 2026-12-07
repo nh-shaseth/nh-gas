@@ -92,6 +92,49 @@ function promptUserConfigSettings() {
     globals.setProperty('outputLabelName', outputLabelName);
   }
 
+  // Skip Output?
+  const skipOutputChoice = getUserInput(
+    'button',
+    'Skip Output',
+    'Choose whether you want to skip the output label being assigned to the email; i.e. "Yes" will make the email stay in the input label box and not be assigned the output label',
+    buttons.YES_NO
+  );
+
+  if (skipOutputChoice === buttons.YES) {
+    globals.setProperty('skipOutput', true);
+  } else {
+    globals.setProperty('skipOutput', false);
+  }
+
+  // Add borders?
+  const addBordersChoice = getUserInput(
+    'button',
+    'Add Borders',
+    'Choose wheter you want to add borders around each entry (First Name, Last Name, Grade, etc.) or keep them with no borders (default setting in Sheets)',
+    buttons.YES_NO
+  );
+
+  if (addBordersChoice === buttons.NO) {
+    globals.setProperty('addBorders', false);
+  } else {
+    globals.setProperty('addBorders', true);
+  }
+
+  // Highlight rows?
+  const highlightRowsChoice = getUserInput(
+    'button',
+    'Highlight Rows',
+    'Choose whether you want entries to be highlighted when they are appended onto the sheet',
+    buttons.YES_NO
+  );
+
+  if (highlightRowsChoice === buttons.NO) {
+    globals.setProperty('highlightRows', false);
+  } else {
+    globals.setProperty('highlightRows', true);
+  }
+  // Highlight rows color??
+
   // User did not cancel or click out of any prompts during the process
   return true;
 }
@@ -102,16 +145,16 @@ const sheetId = globals.getProperty('sheetId');
 // Set "true" or "false" for whether the email should be assigned the output label after the script is run
 // Note: the output label will still be created if it doesn't already exist (even if this is set to true)
 // Note: Setting this to "true" is mostly for testing purposes
-const skipOutput = globals.getProperty('skipOutput'); // (default: false)
+const skipOutput = globals.getProperty('skipOutput');
 
 // Set "true" or "false" for adding full borders to entries
-const addBorders = globals.getProperty('addBorders'); // (default: true)
+const addBorders = globals.getProperty('addBorders');
 
 // Set "true" or "false" for highlighting entries
-const highlightRows = globals.getProperty('highlightRows'); // (default: true)
+const highlightRows = globals.getProperty('highlightRows');
 
 // Highlight color (in Hex)
-const highlightColor = globals.getProperty('highlightColor'); // (default: #f4cccc)
+const highlightColor = globals.getProperty('highlightColor');
 
 
 // Examples of common-ish hex colors:
@@ -248,11 +291,11 @@ function runScript() {
       }
     });
     
-    if (skipOutput) {
+    if (skipOutput === true) {
       Logger.log(`SKIPPING OUTPUT as configured by User`)
     }
 
-    if (threadProcessed && skipOutput === false) {
+    if (threadProcessed) {
       thread.addLabel(processedLabel);
       if (label) {
         thread.removeLabel(label);

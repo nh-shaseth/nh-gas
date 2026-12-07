@@ -24,7 +24,7 @@ function assertEqual(actual, expected) {
  * 
  * @return {undefined}
  */
-function getConfigSettings() {
+function getCurrentConfigSettings() {
   Logger.log(globals.getProperties());
 }
 
