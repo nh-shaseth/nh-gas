@@ -38,3 +38,12 @@ function testRunScript() {
 function testSetup() {
   return assertEqual(setup(), undefined);
 }
+
+/**
+ * Test upsertStudentRow() method
+ * 
+ * @return {mixed}
+ */
+function testUpsertStudentRow() {
+  return assertEqual(upsertStudentRow(), undefined);
+}
