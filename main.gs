@@ -50,9 +50,9 @@ function setDefaultConfigSettings() {
  * 
  * @return {boolean}  Only false if user wants to cancel early
  */
-function getUserConfigSettings() {
+function promptUserConfigSettings() {
   if (!canGetUi()) {
-    Logger.log(`WARNING: "getUserConfigSettings()" closing early because it cannot access UI.`);
+    Logger.log(`WARNING: "promptUserConfigSettings()" closing early because it cannot access UI.`);
     return;
   }
   // Input Label
@@ -320,7 +320,7 @@ function setup() {
     Logger.log('WARNING: "setup()" cannot get UI; setting configurations to defaults.');
     return;
   }
-  if (!getUserConfigSettings()) {
+  if (!promptUserConfigSettings()) {
     displayUserCancelledScript();
     return;
   }
