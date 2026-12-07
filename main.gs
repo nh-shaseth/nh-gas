@@ -104,6 +104,7 @@ function promptUserConfigSettings() {
   return true;
 }
 
+// Set to the Sheet you want, accessed through "SpreadsheetApp.openById(sheetId).getSheetByName(sheetName)"
 const sheet = globals.getProperty('sheet');
 
 // Set "true" or "false" for whether the email should be assigned the output label after the script is run
