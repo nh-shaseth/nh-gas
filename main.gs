@@ -21,10 +21,6 @@
  * @version        v1.2.0
  */
 
-
-
-
-
 const globals = PropertiesService.getScriptProperties();
 
 const dev = true;

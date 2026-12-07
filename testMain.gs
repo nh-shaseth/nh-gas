@@ -3,8 +3,6 @@
  * @description     Used for testing methods from the file `main.gs`
  */
 
-
-
 /**
  * Helper method for testing whether the given 'actual' value matches the 'expected' value, otherwise logs an error.
  * 
