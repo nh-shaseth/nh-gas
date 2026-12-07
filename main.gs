@@ -18,7 +18,7 @@
  *                    - This script's functionality is based very specifically on the formatting of Jess' update emails, so if that format changes, this script is most definitely going to break.
  *                    
  * @author         shaseth
- * @version        v1.2.0
+ * @version        v1.3.0
  */
 
 const globals = PropertiesService.getScriptProperties();
