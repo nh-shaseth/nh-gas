@@ -14,16 +14,12 @@
  *                  Dev Notes:
  *                    - If adding back "Coming From" logic, need to add another Column in Sheet
  *                    - Add in input to make it even more user friendly!! No apps script access needed!!
- *                    - Second "Archive" sheet to feed old data (after a set period of time)
+ *                    - Second "Archive" Sheet to feed old data (after a set period of time)
  *                    - This script's functionality is based very specifically on the formatting of Jess' update emails, so if that format changes, this script is most definitely going to break.
  *                    
  * @author         shaseth
- * @version        v1.2.0
+ * @version        v1.3.0
  */
-
-
-
-//***** Configuration Options *****//
 
 const globals = PropertiesService.getScriptProperties();
 
@@ -31,10 +27,11 @@ const dev = true;
 const overrideDev = true;
 
 /**
- * @todo  make dev and overrideDev globals and make this the "const" list at the beginning basically but run it when running from Apps Script and not Google Sheets
+ * Global variables
  */
 function setDefaultConfigSettings() {
   globals.setProperties({
+    sheetId: SpreadsheetApp.getActiveSpreadsheet().getId() ?? "1IImvtHPcEeLf3RMU0EPMJ73vM8sb2jzlVZ23X_5PydA", // Sheet "New NH Students and Device Assigning"
     inputLabelName: 'Input',
     outputLabelName: 'Output',
     skipOutput: false,
@@ -50,9 +47,9 @@ function setDefaultConfigSettings() {
  * 
  * @return {boolean}  Only false if user wants to cancel early
  */
-function getUserConfigSettings() {
+function promptUserConfigSettings() {
   if (!canGetUi()) {
-    Logger.log(`WARNING: "getUserConfigSettings()" closing early because it cannot access UI.`);
+    Logger.log(`WARNING: "promptUserConfigSettings()" closing early because it cannot access UI.`);
     return;
   }
   // Input Label
@@ -97,48 +94,10 @@ function getUserConfigSettings() {
 
   // User did not cancel or click out of any prompts during the process
   return true;
-
-  // Text input gathering/usage method:
-  // usrInput = getInput('text', 'test', 'test', buttons.OK_CANCEL);
-  // console.log(usrInput.getResponseText()); // get user text input
-  // console.log(usrInput.getSelectedButton().toString().toLowerCase() == 'ok'); // get button choice
-
-  // Button input gathering/usage method:
-  // usrInput = getInput(); // Should be defaulted button input, NOT text.
-  // console.log(usrInput.toString().toLowerCase() == 'ok');
 }
 
-/**
- * Logs the current global variables and what they are set to
- * 
- * @return {undefined}
- */
-function getConfigSettings() {
-  Logger.log(globals.getProperties());
-}
-
-// Insert the ID of the Google Sheet you want to manipulate (in url e.g. https://docs.google.com/spreadsheets/d/{id_goes_here}/other?stuff)
-// const sheetID = "1IImvtHPcEeLf3RMU0EPMJ73vM8sb2jzlVZ23X_5PydA"; // "New NH Students and Device Assigning" ID, equivalent to "const sheetID = SpreadsheetApp.getActiveSpreadsheet().getId();"
-
-const activeSpreadsheet = SpreadsheetApp.getActiveSpreadsheet();
-const sheetID = activeSpreadsheet.getId();
-const sheetName = activeSpreadsheet.getActiveSheet(); // @todo test this!
-// const sheetName = "New";
-
-
-
-// Specify the exact name of the Sheet (name of the tab at the bottom of the Sheet; typically called "Sheet1" by default)
-// const sheetName = SpeadsheetApp.getActiveSpreadsheet();
-// const sheetName = "New";
-
-// Set the names of the input and output labels in Gmail
-// Emails with the input label assigned will be fed through this script when it is run
-// Emails fed through this script will be assigned the output label after it is run
-// ################################################
-// !!! DON'T PUT ANY SPACES IN THE LABEL NAMES !!! (e.g. "This is a terrible label name!" Script will probably break if you do this!)
-// ################################################
-//const inputLabelName = "Input";   // This is the label that emails will be sorted into before the script is run (e.g. "Input")
-//const outputLabelName = "Output"; // This is the label that emails will be sorted into after the script finishes (e.g. "Output")
+// Set to the ID of any Google Sheet you want (the part after "/d/" in the URL)
+const sheetId = globals.getProperty('sheetId');
 
 // Set "true" or "false" for whether the email should be assigned the output label after the script is run
 // Note: the output label will still be created if it doesn't already exist (even if this is set to true)
@@ -241,9 +200,6 @@ function runScript() {
 
   const labelName = globals.getProperty('inputLabelName');
   const processedLabelName = globals.getProperty('outputLabelName');
-  
-  const spreadsheet = SpreadsheetApp.openById(sheetID);
-  const sheet = spreadsheet.getSheetByName(sheetName);
 
   // Search for existing label, if it doesn't already exist then create it
   let label = GmailApp.getUserLabelByName(labelName);
@@ -281,13 +237,13 @@ function runScript() {
 
       // New Students
       if (newStudentsBody) {
-        parseSection(sheet, newStudentsBody, "upsert");
+        parseSection(newStudentsBody, "upsert");
         threadProcessed = true;
       }
       
       // Student Leavers
       if (leaversBody) {
-        parseSection(sheet, leaversBody, "delete");
+        parseSection(leaversBody, "delete");
         threadProcessed = true;
       }
     });
@@ -320,7 +276,7 @@ function setup() {
     Logger.log('WARNING: "setup()" cannot get UI; setting configurations to defaults.');
     return;
   }
-  if (!getUserConfigSettings()) {
+  if (!promptUserConfigSettings()) {
     displayUserCancelledScript();
     return;
   }
@@ -343,15 +299,14 @@ function howToUse() {
 
 /**
  * Parses relevant information from the given text. It either inserts/upserts new information
- * or it deletes existing information, depending on the given action (e.g. parseSection(sheetID, "Student updates: ... ", "upsert");).
+ * or it deletes existing information, depending on the given action (e.g. parseSection(sheetId, "Student updates: ... ", "upsert");).
  * 
- * @param {Sheet}  sheet        The given Google Sheet
  * @param {string} sectionText  The text to be parsed
  * @param {string} action       The action to be taken on the Sheet
  * 
  * @return {undefined}
  */
-function parseSection(sheet, sectionText, action) {
+function parseSection(sectionText, action) {
   const startDateMatches    = [...sectionText.matchAll(/Start [D|d]ate:\s*(.*)/g)];
   const studentNameMatches  = [...sectionText.matchAll(/Student [N|n]ame:\s*(.*)/g)];
   const teacherGradeMatches = [...sectionText.matchAll(/Teacher\/Grade:\s*([^\/]+)\/(.*)/gi)];
@@ -387,7 +342,7 @@ function parseSection(sheet, sectionText, action) {
 
     if (firstName && lastName) {
       if (action === "upsert") {
-        upsertStudentRow(sheet, {
+        upsertStudentRow({
           startDate: formattedDate,
           firstName: firstName,
           lastName: lastName,
@@ -396,7 +351,7 @@ function parseSection(sheet, sectionText, action) {
           // comingFrom: comingFromStatus,
         });
       } else if (action === "delete") {
-        deleteStudentRow(sheet, firstName, lastName);
+        deleteStudentRow(firstName, lastName);
       }
     }
   }
@@ -418,15 +373,15 @@ function cleanString(str) {
 }
 
 /**
- * Searches the sheet for an existing entry by First Name and Last Name
+ * Searches the Sheet for an existing entry by First Name and Last Name
  * Updates only non-empty fields if found, or appends a new row if not found.
  * 
- * @param {Sheet}  sheet    The given Google Sheet
  * @param {object} student  The given student formatted as Object; (e.g. {startDate, firstName, lastName, etc..})
  * 
  * @return {undefined}
  */
-function upsertStudentRow(sheet, student) {
+function upsertStudentRow(student) {
+  const sheet = SpreadsheetApp.openById(sheetId).getSheets()[0];
   const data = sheet.getDataRange().getValues();
   let existingRowIndex = -1;
 
@@ -519,13 +474,13 @@ function formatDate(dateStr) {
 /**
  * Searches for a student by First and Last name and deletes their row from the Sheet.
  * 
- * @param {Sheet}   sheet      The specified Sheet to make changes to
  * @param {string}  firstName  First name of student
  * @param {string}  lastName   Last name of student
  * 
  * @return {undefined}
  */
-function deleteStudentRow(sheet, firstName, lastName) {
+function deleteStudentRow(firstName, lastName) {
+  const sheet = SpreadsheetApp.openById(sheetId).getSheets()[0];
   const data = sheet.getDataRange().getValues();
   
   // Search from bottom to top so row deletions don't shift unsearched indices

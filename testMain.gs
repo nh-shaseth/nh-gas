@@ -3,8 +3,6 @@
  * @description     Used for testing methods from the file `main.gs`
  */
 
-
-
 /**
  * Helper method for testing whether the given 'actual' value matches the 'expected' value, otherwise logs an error.
  * 
@@ -14,27 +12,45 @@
  */
 function assertEqual(actual, expected) {
     if (actual !== expected) {
-        // Logger.log(`Expected ${expected}, got ${actual}`);
-        throw new Error(`Expected ${expected}, got ${actual}`);
+        throw new Error(`Given value "${actual}" does not match expected value "${expected}".`);
     } else {
+        Logger.log(true);
         return true;
     }
 }
 
 /**
- * Test runScript() method
+ * Logs the current global variables and what they are set to
  * 
  * @return {undefined}
  */
+function getConfigSettings() {
+  Logger.log(globals.getProperties());
+}
+
+/**
+ * Test runScript() method
+ * 
+ * @return {mixed}
+ */
 function testRunScript() {
-    assertEqual(runScript(), undefined);
+  return assertEqual(runScript(), undefined);
 }
 
 /**
  * Test setup() method
  * 
- * @return {undefined}
+ * @return {mixed}
  */
 function testSetup() {
-  assertEqual(setup(), undefined);
+  return assertEqual(setup(), undefined);
+}
+
+/**
+ * Test upsertStudentRow() method
+ * 
+ * @return {mixed}
+ */
+function testUpsertStudentRow() {
+  return assertEqual(upsertStudentRow(), undefined);
 }
