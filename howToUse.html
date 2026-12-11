@@ -23,7 +23,7 @@
       --hover-text: #00008b;          /* "darkblue" */
       --hover-accent: #d3d3d3;        /* "lightgray" */
       --active-accent: #c3c3c3;       /* custom color - based on lightgray */
-      --copyright-text: #55555555;    /* custom color */
+      --signature-text: #55555555;    /* custom color */
       --google-sidebar-gray: #f0f4f8; /* custom color - grabbed sidebar color with dropper */
     }
     body {
@@ -220,19 +220,19 @@
       background-color: var(--hover-accent);
       transform: scale(1);
     }
-    .author-copyright {
+    .author-signature {
       display: block;
       position: fixed;
       bottom: 10px;
       right: 10px;
       font-size: 14px;
-      color: var(--copyright-text);
+      color: var(--signature-text);
     }
-    .author-copyright.active {
+    .author-signature.active {
       display: block;
       animation: slideInLeft 0.3s ease-out forwards;
     }
-    .author-copyright.hidden {
+    .author-signature.hidden {
       display: none;
     }
 
@@ -306,7 +306,7 @@
       <button onclick="goBack()">Back<span class="fancy-arrows" aria-hidden="true"></span></button>
     </div>
 
-  <div id="copyright" class="author-copyright">
+  <div id="signature" class="author-signature">
     <p>2026 shaseth</p>
   </div>
 
@@ -316,20 +316,27 @@
       const pages = document.querySelectorAll('.page');
       const menu = document.getElementById('main-menu');
       const back = document.getElementById('back');
-      const copyright = document.getElementById('copyright');
+      const signature = document.getElementById('signature');
 
       // Set header to the same text as the clicked menu list item
       const header = document.getElementById('header');
       const headerText = document.getElementById('header-text');
-      header.textContent = pageTitle;
 
+      // Update header text to match current page title
+      headerText.textContent = pageTitle;
+
+      // Show page header
       header.classList.add('active');
+      headerText.classList.add('active');
 
-      copyright.classList.add('hidden');
-      copyright.classList.remove('active');
+      // Hide signature
+      signature.classList.add('hidden');
+      signature.classList.remove('active');
 
+      // Show back button
       back.classList.add('active');
 
+      // Hide menu
       menu.classList.remove('revisited');
       menu.classList.add('hidden'); // @todo
 
@@ -341,14 +348,21 @@
       const pages = document.querySelectorAll('.page');
       const menu = document.getElementById('main-menu');
       const back = document.getElementById('back');
-      const copyright = document.getElementById('copyright');
+      const signature = document.getElementById('signature');
       const header = document.getElementById('header');
+      const headerText = document.getElementById('header-text');
 
+      // Hide page header
       header.classList.remove('active');
+      header.classList.add('hidden');
+      headerText.classList.remove('active');
+      headerText.classList.add('hidden');
 
-      copyright.classList.add('active');
-      copyright.classList.remove('hidden');
+      // Show signature
+      signature.classList.add('active');
+      signature.classList.remove('hidden');
 
+      // Hide back button
       back.classList.remove('active');
 
       pages.forEach(p => p.classList.remove('active'));
