@@ -23,7 +23,7 @@
       --hover-text: #00008b;          /* "darkblue" */
       --hover-accent: #d3d3d3;        /* "lightgray" */
       --active-accent: #c3c3c3;       /* custom color - based on lightgray */
-      --copyright-text: #55555555;    /* custom color */
+      --signature-text: #55555555;    /* custom color */
       --google-sidebar-gray: #f0f4f8; /* custom color - grabbed sidebar color with dropper */
     }
     body {
@@ -159,14 +159,6 @@
     .page {
       display: none;
     }
-    /* .page h3 {
-      margin: 0px;
-      font-size: 32px;
-      text-align: left;
-      color: var(--nh-blue);
-      border-bottom: 1px solid var(--nh-blue);
-      padding-bottom: 8px;
-    } */
     .page p {
       margin: 0px 0px 24px 0px;
       line-height: 28px;
@@ -201,7 +193,7 @@
       transition: transform 0.2s ease, background-color 0.2s ease;
     }
     .back-button button .fancy-arrows {
-      transform: scaleX(-1); // this was really clever !!
+      transform: scaleX(-1); /* this was really clever !! */
     }
     .back-button button:hover .fancy-arrows::after {
       transition-delay: 0.1s;
@@ -228,19 +220,19 @@
       background-color: var(--hover-accent);
       transform: scale(1);
     }
-    .author-copyright {
+    .author-signature {
       display: block;
       position: fixed;
       bottom: 10px;
       right: 10px;
       font-size: 14px;
-      color: var(--copyright-text);
+      color: var(--signature-text);
     }
-    .author-copyright.active {
+    .author-signature.active {
       display: block;
       animation: slideInLeft 0.3s ease-out forwards;
     }
-    .author-copyright.hidden {
+    .author-signature.hidden {
       display: none;
     }
 
@@ -290,15 +282,12 @@
   </div>
   <div class="page-content">
     <div id="page1" class="page">
-      <!-- <h3>Introduction</h3> -->
       <p>Information about the script. Here is the information about the script!</p>
     </div>
     <div id="page2" class="page">
-      <!-- <h3>Run Script</h3> -->
       <p>Information about running the script. Here is the information about running the script!</p>
     </div>
     <div id="page3" class="page">
-      <!-- <h3>Setup Guide</h3> -->
       <p>Information about the setup button. Here is the information about the setup button!</p>
 
       <p>Welcome to the NH New Students Assigning Sheets Script! (made by shaseth) In order to use this script, you must open Gmail, the desired Google Sheet, and this Apps Script alongside it. Next, assign the specified input label name (inputLabelName) to the emails that should be scanned (e.g. I assign the label "Input" in Gmail to the email with subject line: "New Students & Student Leavers").</p>
@@ -306,11 +295,9 @@
       <p>IMPORTANT: After the desired number of emails is assigned to the input label and the desired Configuration Options are saved, ensure that the "function to run" at the top is set to "main". Finally, run the script at the top of the page. If the script is run correctly, the Execution Log should appear at the bottom of the screen. Log messages may be output during the runtime of this script. This script may take some time to complete. This script is completed once the Execution Log sends the notice "Execution completed".</p>
     </div>
     <div id="page4" class="page">
-      <!-- <h3>Test Sheet</h3> -->
       <p>Information about the test sheet. Here is the information about the test sheet!</p>
     </div>
     <div id="page5" class="page">
-      <!-- <h3>Archive Sheet</h3> -->
       <p>Information about the archive sheet. Here is the information about the archive sheet!</p>
     </div>
   </div>
@@ -319,7 +306,7 @@
       <button onclick="goBack()">Back<span class="fancy-arrows" aria-hidden="true"></span></button>
     </div>
 
-  <div id="copyright" class="author-copyright">
+  <div id="signature" class="author-signature">
     <p>2026 shaseth</p>
   </div>
 
@@ -329,20 +316,27 @@
       const pages = document.querySelectorAll('.page');
       const menu = document.getElementById('main-menu');
       const back = document.getElementById('back');
-      const copyright = document.getElementById('copyright');
+      const signature = document.getElementById('signature');
 
       // Set header to the same text as the clicked menu list item
       const header = document.getElementById('header');
       const headerText = document.getElementById('header-text');
-      header.textContent = pageTitle;
 
+      // Update header text to match current page title
+      headerText.textContent = pageTitle;
+
+      // Show page header
       header.classList.add('active');
+      headerText.classList.add('active');
 
-      copyright.classList.add('hidden');
-      copyright.classList.remove('active');
+      // Hide signature
+      signature.classList.add('hidden');
+      signature.classList.remove('active');
 
+      // Show back button
       back.classList.add('active');
 
+      // Hide menu
       menu.classList.remove('revisited');
       menu.classList.add('hidden'); // @todo
 
@@ -354,14 +348,21 @@
       const pages = document.querySelectorAll('.page');
       const menu = document.getElementById('main-menu');
       const back = document.getElementById('back');
-      const copyright = document.getElementById('copyright');
+      const signature = document.getElementById('signature');
       const header = document.getElementById('header');
+      const headerText = document.getElementById('header-text');
 
+      // Hide page header
       header.classList.remove('active');
+      header.classList.add('hidden');
+      headerText.classList.remove('active');
+      headerText.classList.add('hidden');
 
-      copyright.classList.add('active');
-      copyright.classList.remove('hidden');
+      // Show signature
+      signature.classList.add('active');
+      signature.classList.remove('hidden');
 
+      // Hide back button
       back.classList.remove('active');
 
       pages.forEach(p => p.classList.remove('active'));
